@@ -41,34 +41,8 @@ class _SettingPageState extends ConsumerState<SettingPage> {
                 title: '学习设置',
                 children: [
                   DropdownSelectionTile<int>(
-                    title: '每日单词数',
-                    value: user.dailyWordCount,
-                    items: [
-                      DropdownMenuItem(value: 5, child: Text('5 个')),
-                      DropdownMenuItem(value: 10, child: Text('10 个')),
-                      DropdownMenuItem(value: 30, child: Text('30 个')),
-                      DropdownMenuItem(value: 50, child: Text('50 个')),
-                      DropdownMenuItem(value: 80, child: Text('80 个')),
-                      DropdownMenuItem(value: 100, child: Text('100 个')),
-                    ],
-                    onChanged: (value) async {
-                      HapticsManager.light();
-                      if (value == null || value == user.dailyWordCount) return;
-                      ref
-                          .read(userControllerProvider.notifier)
-                          .updateProfile(
-                            UpdateUserDtoModel(dailyWordCount: value),
-                          );
-                      showClassicNotify(
-                        context: context,
-                        title: '明日生效',
-                        dialogType: DialogType.success,
-                      );
-                    },
-                  ),
-                  DropdownSelectionTile<int>(
                     title: '词汇量等级',
-                    value: user.wordLevel,
+                    value: user.sentenceLevel,
                     items: [
                       DropdownMenuItem(value: 1, child: Text('单词宝宝')),
                       DropdownMenuItem(value: 2, child: Text('萌新蛋子')),
@@ -78,33 +52,15 @@ class _SettingPageState extends ConsumerState<SettingPage> {
                     ],
                     onChanged: (value) async {
                       HapticsManager.light();
-                      if (value == null || value == user.wordLevel) return;
+                      if (value == null || value == user.sentenceLevel) return;
                       ref
                           .read(userControllerProvider.notifier)
-                          .updateProfile(UpdateUserDtoModel(wordLevel: value));
+                          .updateProfile(
+                            UpdateUserDtoModel(sentenceLevel: value),
+                          );
                       showClassicNotify(
                         context: context,
-                        title: '明日生效',
-                        dialogType: DialogType.success,
-                      );
-                    },
-                  ),
-                  DropdownSelectionTile<PronType>(
-                    title: '音标',
-                    value: user.pronType,
-                    items: [
-                      DropdownMenuItem(value: PronType.US, child: Text('美式')),
-                      DropdownMenuItem(value: PronType.UK, child: Text('英式')),
-                    ],
-                    onChanged: (value) async {
-                      HapticsManager.light();
-                      if (value == null || value == user.pronType) return;
-                      ref
-                          .read(userControllerProvider.notifier)
-                          .updateProfile(UpdateUserDtoModel(pronType: value));
-                      showClassicNotify(
-                        context: context,
-                        title: '重启应用后生效',
+                        title: '已经生效',
                         dialogType: DialogType.success,
                       );
                     },

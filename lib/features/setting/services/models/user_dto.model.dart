@@ -1,4 +1,3 @@
-import 'package:hearai/features/setting/setting.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'user_dto.model.g.dart';
@@ -6,16 +5,12 @@ part 'user_dto.model.g.dart';
 @JsonSerializable()
 class UserDtoModel {
   final String nickname;
-  final int wordLevel;
-  final int dailyWordCount;
-  final PronType pronType;
+  final int sentenceLevel;
   final DateTime createdAt;
 
   UserDtoModel({
     required this.nickname,
-    required this.wordLevel,
-    required this.dailyWordCount,
-    required this.pronType,
+    required this.sentenceLevel,
     required this.createdAt,
   });
 

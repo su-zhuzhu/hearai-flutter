@@ -1,19 +1,12 @@
-import 'package:hearai/features/setting/setting.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'update_user_dto.model.g.dart';
 
 @JsonSerializable()
 class UpdateUserDtoModel {
-  final int? wordLevel;
-  final int? dailyWordCount;
-  final PronType? pronType;
+  final int? sentenceLevel;
 
-  const UpdateUserDtoModel({
-    this.wordLevel,
-    this.dailyWordCount,
-    this.pronType,
-  });
+  const UpdateUserDtoModel({this.sentenceLevel});
 
   factory UpdateUserDtoModel.fromJson(Map<String, dynamic> json) =>
       _$UpdateUserDtoModelFromJson(json);

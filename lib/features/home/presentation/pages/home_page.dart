@@ -1,8 +1,10 @@
-import 'package:flutter/material.dart';
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hearai/core/core.dart';
 import 'package:hearai/features/home/home.dart';
+import 'package:material_ui/material_ui.dart';
 
 // 主页
 class HomePage extends ConsumerStatefulWidget {
@@ -17,69 +19,101 @@ class _HomePageState extends ConsumerState<HomePage> {
   String _hint = '';
   // 是否锁住滚动
   bool _lockScroll = true;
+  // 切页后延迟显示提示、解锁滚动的定时器
+  Timer? _hintTimer;
+  // 剩余不足这么多页时才开始追加请求，给网络留出缓冲
+  static const int _prefetchAhead = 5;
 
   @override
   void initState() {
     super.initState();
+    // 首屏数据已由 build() 里的 getSentences 提供；
+    // 注意 onPageChanged 不会为第 0 页触发，所以这里只起锁定计时器
+    _resetLock();
+  }
+
+  @override
+  void dispose() {
+    _hintTimer?.cancel();
+    super.dispose();
+  }
+
+  /// 新一页开始：隐藏提示 + 重新锁定，3s 后再提示并解锁
+  void _resetLock() {
+    _hintTimer?.cancel();
+    setState(() {
+      // 空字符串会隐藏提示区
+      _hint = '';
+      // 重新锁定
+      _lockScroll = true;
+    });
+
+    // 3s 后显示提示、解锁滚动
+    _hintTimer = Timer(const Duration(seconds: 1), () {
+      if (!mounted) return;
+      setState(() {
+        _hint = 'Perfect! 让我们继续';
+        _lockScroll = false;
+      });
+    });
+  }
+
+  void _onPageChanged(int index) {
+    _resetLock();
+
+    // 这里用 read 而不是 watch：只是想读一下当前长度来判断阈值，
+    // 列表真正变长时 build() 的 watch 会负责重建
+    final sentences = ref.read(sentenceControllerProvider).value ?? const [];
+    debugPrint('当前页：$index，列表长度：${sentences.length}');
+    if (index < sentences.length - _prefetchAhead) return;
+
+    // 追加下一页：controller 内部会把新数据拼进 state，
+    // 拼成功后 build() 的 watch 自动重建，sentences 就变长了
+    ref.read(sentenceControllerProvider.notifier).loadMore();
   }
 
   @override
   Widget build(BuildContext context) {
-    final wordsAsync = ref.watch(wordsControllerProvider);
+    final sentenceAsync = ref.watch(sentenceControllerProvider);
 
     return Scaffold(
       appBar: null,
-      body: wordsAsync.when(
+      body: sentenceAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, stackTrace) {
           debugPrintStack(stackTrace: stackTrace);
           return Center(child: Text('Error: $e'));
         },
-        data: (words) {
+        data: (sentences) {
           return SafeArea(
             child: Stack(
               alignment: const Alignment(0, -0.4),
               children: [
                 PageView.builder(
-                  onPageChanged: (index) {
-                    setState(() {
-                      // 空字符串会隐藏提示区
-                      _hint = '';
-                      // 重新锁定
-                      _lockScroll = true;
-                    });
-                  },
+                  onPageChanged: _onPageChanged,
                   physics: _lockScroll
                       ? const NeverScrollableScrollPhysics()
                       : const _OnlyNextPagePhysics(),
                   scrollDirection: Axis.vertical,
-                  itemCount: words.length + 1,
+                  // 只有服务端取尽了才多出一页「明天见」，追加途中不会露出空尾页
+                  itemCount: sentences.length,
                   itemBuilder: (context, index) {
-                    if (index == words.length) {
-                      return WaitingCard();
+                    if (index >= sentences.length) {
+                      return const EmptyCard();
                     }
-                    WordDtoModel word = words[index];
-                    return WordCard(
-                      word: word,
-                      onResult: (int thinkingTime, int failedCount) async {
+                    SentenceDtoModel sentenceDto = sentences[index];
+                    return SentenceCard(
+                      sentenceDto: sentenceDto,
+                      onResult: (int thinkingTime, int clickCount) async {
                         await ref
-                            .read(wordsControllerProvider.notifier)
+                            .read(sentenceControllerProvider.notifier)
                             .report(
-                              word.taskId,
-                              ReportWordDtoModel(
-                                taskWordId: word.id,
-                                failedCount: failedCount,
+                              ReportSentenceDtoModel(
+                                taskId: sentenceDto.taskId,
+                                hintCount: clickCount,
                                 thinkingTime: thinkingTime,
                               ),
                             );
-
-                        setState(() {
-                          _hint = failedCount > 0
-                              ? '别气馁，继续下一个'
-                              : 'Perfect! 让我们继续';
-                          // 解锁滚动
-                          _lockScroll = false;
-                        });
                       },
                     );
                   },
