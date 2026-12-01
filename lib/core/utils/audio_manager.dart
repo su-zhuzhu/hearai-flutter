@@ -8,11 +8,12 @@ class AudioManager {
 
   final _player = AudioPlayer();
 
-  Future<void> playUrl(String url) async {
+  Future<void> playUrl(String url, {double? speed}) async {
     if (isPlaying()) {
       await _player.stop(); // 播放新音频前先停止当前音频
     }
     await _player.setUrl(url);
+    await _player.setSpeed(speed ?? 1.0);
     await _player.play();
   }
 

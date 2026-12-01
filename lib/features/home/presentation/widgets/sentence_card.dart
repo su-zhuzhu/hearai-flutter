@@ -8,10 +8,15 @@ class SentenceCard extends StatefulWidget {
     super.key,
     required this.sentenceDto,
     required this.onResult,
+    this.active = false,
   });
 
   final SentenceDtoModel sentenceDto;
   final Function(int thinkingTime, int clickCount) onResult;
+
+  /// 该页是否已真正被选中（PageView 会提前构建缓存区里的下一页，
+  /// 不能拿 initState 当作"开始播放"的时机）
+  final bool active;
 
   @override
   State<SentenceCard> createState() => _SentenceCardState();
@@ -21,30 +26,50 @@ class _SentenceCardState extends State<SentenceCard> {
   // 思考计数器
   final Stopwatch _stopwatch = Stopwatch();
   int _clickCount = 0;
+  // 本页是否已被真正选中过（只触发一次）。PageView 会提前构建缓存区里的
+  // 下一页，不能拿 initState 当作计时/播放的起点
+  bool _activated = false;
 
   @override
   void initState() {
     super.initState();
 
     _stopwatch.reset();
-    _stopwatch.start();
+  }
 
-    playPronunciation();
+  /// 页面首次被选中：同步启动思考计时（不能有延迟，否则计时偏小），
+  /// 并播一次发音（播放放到帧末，避免在 build 过程中触发异步副作用）。
+  void _maybeActivate() {
+    if (_activated || !widget.active) return;
+    _activated = true;
+    _stopwatch.start();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) playPronunciation(_clickCount);
+    });
   }
 
   @override
   void dispose() {
-    AudioManager.instance.stop();
     _stopwatch.stop();
-    final int thinkingTime = _stopwatch.elapsedMilliseconds;
-    widget.onResult(thinkingTime, _clickCount);
+
+    // 只上报真正被浏览过的卡片：PageView 缓存区预构建、队列整体替换等
+    // 情况下从未激活的卡不该给后端发 report
+    if (_activated) {
+      final int thinkingTime = _stopwatch.elapsedMilliseconds;
+      widget.onResult(thinkingTime, _clickCount);
+    }
 
     super.dispose();
   }
 
-  void playPronunciation() async {
+  void playPronunciation(int clickCount) async {
     if (widget.sentenceDto.pronUrl != null) {
-      // await AudioManager.instance.playUrl(widget.sentenceDto.pronUrl!);
+      // clickCount 每增加1，则 speed 每减小 0.1
+      double speed = (1.0 - clickCount * 0.1).clamp(0.6, 1.0);
+      await AudioManager.instance.playUrl(
+        widget.sentenceDto.pronUrl!,
+        speed: speed,
+      );
     }
   }
 
@@ -123,11 +148,14 @@ class _SentenceCardState extends State<SentenceCard> {
 
   @override
   Widget build(BuildContext context) {
+    _maybeActivate();
+
     return GestureDetector(
       onTap: () => {
         setState(() {
           _clickCount += 1;
         }),
+        playPronunciation(_clickCount),
       },
       child: Container(
         color: Colors.transparent, // 设置透明背景色也能使其可点击

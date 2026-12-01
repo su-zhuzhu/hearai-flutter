@@ -44,8 +44,9 @@ class _SettingPageState extends ConsumerState<SettingPage> {
                     title: '词汇量等级',
                     value: user.sentenceLevel,
                     items: [
-                      DropdownMenuItem(value: 1, child: Text('单词宝宝')),
-                      DropdownMenuItem(value: 2, child: Text('萌新蛋子')),
+                      DropdownMenuItem(value: 0, child: Text('单词宝宝')),
+                      DropdownMenuItem(value: 1, child: Text('萌新蛋子')),
+                      DropdownMenuItem(value: 2, child: Text('萌新')),
                       DropdownMenuItem(value: 3, child: Text('半熟菜鸟')),
                       DropdownMenuItem(value: 4, child: Text('老油条')),
                       DropdownMenuItem(value: 5, child: Text('Wordmon 大师')),
@@ -53,11 +54,12 @@ class _SettingPageState extends ConsumerState<SettingPage> {
                     onChanged: (value) async {
                       HapticsManager.light();
                       if (value == null || value == user.sentenceLevel) return;
-                      ref
+                      await ref
                           .read(userControllerProvider.notifier)
                           .updateProfile(
                             UpdateUserDtoModel(sentenceLevel: value),
                           );
+                      if (!context.mounted) return;
                       showClassicNotify(
                         context: context,
                         title: '已经生效',

@@ -21,6 +21,8 @@ class _HomePageState extends ConsumerState<HomePage> {
   bool _lockScroll = true;
   // 切页后延迟显示提示、解锁滚动的定时器
   Timer? _hintTimer;
+  // 当前选中的页；只有这一页的卡片才允许自动播放发音
+  int _currentIndex = 0;
   // 剩余不足这么多页时才开始追加请求，给网络留出缓冲
   static const int _prefetchAhead = 5;
 
@@ -59,6 +61,9 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   void _onPageChanged(int index) {
+    setState(() {
+      _currentIndex = index;
+    });
     _resetLock();
 
     // 这里用 read 而不是 watch：只是想读一下当前长度来判断阈值，
@@ -78,7 +83,10 @@ class _HomePageState extends ConsumerState<HomePage> {
 
     return Scaffold(
       appBar: null,
+      // skipLoadingOnRefresh: false => invalidate 重取时会显示 loading，
+      // 整棵数据子树（含 PageView）随之重建，等同首屏加载
       body: sentenceAsync.when(
+        skipLoadingOnRefresh: false,
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, stackTrace) {
           debugPrintStack(stackTrace: stackTrace);
@@ -103,7 +111,11 @@ class _HomePageState extends ConsumerState<HomePage> {
                     }
                     SentenceDtoModel sentenceDto = sentences[index];
                     return SentenceCard(
+                      // 按内容给 key：队列整体替换后新句子拿到全新 State，
+                      // 不会继承旧卡的点击计数/激活标记
+                      key: ValueKey(sentenceDto.taskId),
                       sentenceDto: sentenceDto,
+                      active: index == _currentIndex,
                       onResult: (int thinkingTime, int clickCount) async {
                         await ref
                             .read(sentenceControllerProvider.notifier)
@@ -126,9 +138,18 @@ class _HomePageState extends ConsumerState<HomePage> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       IconButton(
-                        onPressed: () {
+                        onPressed: () async {
                           HapticsManager.light();
-                          context.push(RoutePaths.setting);
+                          await context.push(RoutePaths.setting);
+                          if (!mounted) return;
+                          // 从设置返回 = 重新加载：invalidate 重跑 build()
+                          // 按最新难度取队列；loading 期间旧 PageView 整体拆除，
+                          // 新数据到达后从第 0 页全新重建
+                          setState(() {
+                            _currentIndex = 0;
+                          });
+                          ref.invalidate(sentenceControllerProvider);
+                          _resetLock();
                         },
                         icon: const Icon(Icons.settings),
                       ),
