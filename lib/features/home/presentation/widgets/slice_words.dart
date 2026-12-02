@@ -1,8 +1,8 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:hearai/core/core.dart';
 import 'package:hearai/shared/shared.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SliceWords extends StatelessWidget {
   final List<String> words;

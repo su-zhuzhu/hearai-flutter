@@ -3,7 +3,11 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hearai/core/core.dart';
-import 'package:hearai/features/home/home.dart';
+import 'package:hearai/features/home/data/models/report_sentence_dto.dart';
+import 'package:hearai/features/home/data/models/sentence_dto.dart';
+import 'package:hearai/features/home/data/services/controllers/sentence_controller.dart';
+import 'package:hearai/features/home/presentation/widgets/empty_card.dart';
+import 'package:hearai/features/home/presentation/widgets/sentence_card.dart';
 import 'package:material_ui/material_ui.dart';
 
 // 主页
@@ -109,7 +113,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     if (index >= sentences.length) {
                       return const EmptyCard();
                     }
-                    SentenceDtoModel sentenceDto = sentences[index];
+                    SentenceDto sentenceDto = sentences[index];
                     return SentenceCard(
                       // 按内容给 key：队列整体替换后新句子拿到全新 State，
                       // 不会继承旧卡的点击计数/激活标记
@@ -120,7 +124,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                         await ref
                             .read(sentenceControllerProvider.notifier)
                             .report(
-                              ReportSentenceDtoModel(
+                              ReportSentenceDto(
                                 taskId: sentenceDto.taskId,
                                 hintCount: clickCount,
                                 thinkingTime: thinkingTime,

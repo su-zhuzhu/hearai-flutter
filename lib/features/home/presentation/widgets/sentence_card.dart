@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:hearai/core/core.dart';
-import 'package:hearai/features/home/home.dart';
+import 'package:hearai/features/home/data/models/sentence_dto.dart';
+import 'package:hearai/features/home/presentation/widgets/slice_words.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 单词卡
 class SentenceCard extends StatefulWidget {
@@ -11,7 +12,7 @@ class SentenceCard extends StatefulWidget {
     this.active = false,
   });
 
-  final SentenceDtoModel sentenceDto;
+  final SentenceDto sentenceDto;
   final Function(int thinkingTime, int clickCount) onResult;
 
   /// 该页是否已真正被选中（PageView 会提前构建缓存区里的下一页，

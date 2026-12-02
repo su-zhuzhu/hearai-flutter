@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hearai/core/core.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Called by GoRouter on every navigation. Returns a redirect path, or null
 /// if the current route is allowed.

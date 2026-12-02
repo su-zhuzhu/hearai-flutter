@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
-import 'package:hearai/core/core.dart';
-import 'package:hearai/features/setting/setting.dart';
-import 'package:hearai/shared/shared.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hearai/core/core.dart';
+import 'package:hearai/features/setting/data/models/update_user_dto.dart';
+import 'package:hearai/features/setting/data/repositories/user_repository.dart';
+import 'package:hearai/shared/shared.dart';
+import 'package:material_ui/material_ui.dart';
 
 // 注册 - 初始设置
 class InitSettingsPage extends StatefulWidget {
@@ -43,11 +44,12 @@ class _InitSettingsPageState extends State<InitSettingsPage> {
                       title: '词汇量等级',
                       value: _selectedLevel,
                       items: [
-                        DropdownMenuItem(value: 1, child: Text('单词宝宝')),
-                        DropdownMenuItem(value: 2, child: Text('萌新蛋子')),
-                        DropdownMenuItem(value: 3, child: Text('半熟菜鸟')),
-                        DropdownMenuItem(value: 4, child: Text('老油条')),
-                        DropdownMenuItem(value: 5, child: Text('Wordmon 大师')),
+                        DropdownMenuItem(value: 0, child: Text('初学者')),
+                        DropdownMenuItem(value: 1, child: Text('初级')),
+                        DropdownMenuItem(value: 2, child: Text('中级')),
+                        DropdownMenuItem(value: 3, child: Text('中高级')),
+                        DropdownMenuItem(value: 4, child: Text('高级')),
+                        DropdownMenuItem(value: 5, child: Text('精通')),
                       ],
                       onChanged: (value) async {
                         HapticsManager.light();
@@ -64,7 +66,7 @@ class _InitSettingsPageState extends State<InitSettingsPage> {
                   onPressed: () async {
                     HapticsManager.light();
                     await userRepository.updateProfile(
-                      UpdateUserDtoModel(sentenceLevel: _selectedLevel),
+                      UpdateUserDto(sentenceLevel: _selectedLevel),
                     );
                     authController.completeOnboarding();
                     if (!context.mounted) return;

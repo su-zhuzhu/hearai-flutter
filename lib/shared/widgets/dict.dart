@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:hearai/core/core.dart';
-import 'package:hearai/features/home/home.dart';
+import 'package:hearai/features/home/data/models/dict_dto.dart';
+import 'package:hearai/features/home/data/repositories/dict_repository.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'dialog.dart';
 import 'phonetic_tag.dart';
@@ -37,7 +38,7 @@ class _DictModal extends StatefulWidget {
 class _DictModalState extends State<_DictModal> {
   final dictRepository = sl<DictRepository>();
   bool? existInWordBooks;
-  DictDtoModel? dict;
+  DictDto? dict;
 
   @override
   void initState() {
@@ -158,7 +159,7 @@ class _DictModalState extends State<_DictModal> {
 class _LocalDictView extends StatefulWidget {
   final String dict;
   final String dictName;
-  final DictDtoModel dictModel;
+  final DictDto dictModel;
 
   const _LocalDictView({
     super.key,

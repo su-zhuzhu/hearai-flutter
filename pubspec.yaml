@@ -47,6 +47,7 @@ dependencies:
   flutter_dotenv: ^6.0.1
   just_audio: ^0.10.5
   material_ui: ^1.11.1
+  google_sign_in: ^7.2.0
 
 dev_dependencies:
   flutter_test:

@@ -1,8 +1,9 @@
 import 'package:go_router/go_router.dart';
 import 'package:hearai/core/di/injection_container.dart';
-import 'package:hearai/features/home/home.dart';
-import 'package:hearai/features/sign_up/sign_up.dart';
-import 'package:hearai/features/setting/setting.dart';
+import 'package:hearai/features/home/presentation/pages/home_page.dart';
+import 'package:hearai/features/setting/presentation/pages/setting_page.dart';
+import 'package:hearai/features/sign_up/presentation/pages/init_settings_page.dart';
+import 'package:hearai/features/sign_up/presentation/pages/sign_up_page.dart';
 
 import '../auth/auth_controller.dart';
 import 'route_guards.dart';

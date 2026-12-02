@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-
 import 'package:hearai/core/core.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Placeholder page for routes that haven't been implemented yet.
 class UnderConstructionPage extends StatelessWidget {

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:hearai/core/core.dart';
+import 'package:material_ui/material_ui.dart';
 
 // 可点击项目组件
 class ClickableTile extends StatelessWidget {

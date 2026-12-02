@@ -1,10 +1,12 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hearai/core/core.dart';
-import 'package:hearai/features/setting/setting.dart';
+import 'package:hearai/features/setting/data/models/update_user_dto.dart';
+import 'package:hearai/features/setting/data/models/user_dto.dart';
+import 'package:hearai/features/setting/presentation/controllers/user_controller.dart';
 import 'package:hearai/shared/shared.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SettingPage extends ConsumerStatefulWidget {
   const SettingPage({super.key});
@@ -44,21 +46,19 @@ class _SettingPageState extends ConsumerState<SettingPage> {
                     title: '词汇量等级',
                     value: user.sentenceLevel,
                     items: [
-                      DropdownMenuItem(value: 0, child: Text('单词宝宝')),
-                      DropdownMenuItem(value: 1, child: Text('萌新蛋子')),
-                      DropdownMenuItem(value: 2, child: Text('萌新')),
-                      DropdownMenuItem(value: 3, child: Text('半熟菜鸟')),
-                      DropdownMenuItem(value: 4, child: Text('老油条')),
-                      DropdownMenuItem(value: 5, child: Text('Wordmon 大师')),
+                      DropdownMenuItem(value: 0, child: Text('初学者')),
+                      DropdownMenuItem(value: 1, child: Text('初级')),
+                      DropdownMenuItem(value: 2, child: Text('中级')),
+                      DropdownMenuItem(value: 3, child: Text('中高级')),
+                      DropdownMenuItem(value: 4, child: Text('高级')),
+                      DropdownMenuItem(value: 5, child: Text('精通')),
                     ],
                     onChanged: (value) async {
                       HapticsManager.light();
                       if (value == null || value == user.sentenceLevel) return;
                       await ref
                           .read(userControllerProvider.notifier)
-                          .updateProfile(
-                            UpdateUserDtoModel(sentenceLevel: value),
-                          );
+                          .updateProfile(UpdateUserDto(sentenceLevel: value));
                       if (!context.mounted) return;
                       showClassicNotify(
                         context: context,
@@ -89,7 +89,7 @@ class _SettingPageState extends ConsumerState<SettingPage> {
   }
 
   // Header 区域
-  Widget _buildHeader(BuildContext context, UserDtoModel user) {
+  Widget _buildHeader(BuildContext context, UserDto user) {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 16),

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hearai/core/core.dart';
+import 'package:material_ui/material_ui.dart';
 
 // 空白卡片
 class EmptyCard extends ConsumerStatefulWidget {
