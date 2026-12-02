@@ -9,26 +9,26 @@ abstract interface class SentenceRepository {
 }
 
 class SentenceRepositoryImpl implements SentenceRepository {
-  const SentenceRepositoryImpl({required this.dio});
+  const SentenceRepositoryImpl(this._dio);
 
-  final Dio dio;
+  final Dio _dio;
 
   @override
   Future<List<SentenceDto>> getSentences() async {
-    final response = await dio.get("/sentences");
+    final response = await _dio.get("/sentences");
     final data = response.data as List<dynamic>;
     return data.map((json) => SentenceDto.fromJson(json)).toList();
   }
 
   @override
   Future<List<SentenceDto>> getNextSentences() async {
-    final response = await dio.get("/sentences/next");
+    final response = await _dio.get("/sentences/next");
     final data = response.data as List<dynamic>;
     return data.map((json) => SentenceDto.fromJson(json)).toList();
   }
 
   @override
   Future<void> report(ReportSentenceDto body) async {
-    await dio.post("/sentences/report", data: body.toJson());
+    await _dio.post("/sentences/report", data: body.toJson());
   }
 }

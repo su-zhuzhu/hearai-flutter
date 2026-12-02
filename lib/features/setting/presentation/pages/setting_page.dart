@@ -5,6 +5,7 @@ import 'package:hearai/core/core.dart';
 import 'package:hearai/features/setting/data/models/update_user_dto.dart';
 import 'package:hearai/features/setting/data/models/user_dto.dart';
 import 'package:hearai/features/setting/presentation/controllers/user_controller.dart';
+import 'package:hearai/features/setting/presentation/widgets/trophy_count.dart';
 import 'package:hearai/shared/shared.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -36,6 +37,10 @@ class _SettingPageState extends ConsumerState<SettingPage> {
           return ListView(
             children: [
               _buildHeader(context, user),
+              const SizedBox(height: 16),
+
+              // 奖杯排行
+              TrophyCount(),
               const SizedBox(height: 16),
 
               // 学习设置

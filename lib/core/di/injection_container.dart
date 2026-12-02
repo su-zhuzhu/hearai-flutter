@@ -20,7 +20,7 @@ Future<void> initDependencies() async {
   // --- data -----------------------------------------------------------------
   sl.registerLazySingleton<UserRepository>(() => UserRepositoryImpl(sl()));
   sl.registerLazySingleton<SentenceRepository>(
-    () => SentenceRepositoryImpl(dio: sl()),
+    () => SentenceRepositoryImpl(sl()),
   );
   sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl()));
   sl.registerLazySingleton<DictRepository>(() => DictRepositoryImpl(sl()));
