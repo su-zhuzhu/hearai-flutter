@@ -4,4 +4,7 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- 开发版后端是局域网 http://192.168.3.14:3000，Android 9+ 默认禁止明文流量，仅 debug/profile 放开 -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>
