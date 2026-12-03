@@ -1,1 +1,1 @@
-export 'injection_container.dart';
+export 'bootstrap.dart';

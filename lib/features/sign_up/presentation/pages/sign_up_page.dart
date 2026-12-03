@@ -1,24 +1,25 @@
 import 'package:fluwx/fluwx.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hearai/core/core.dart';
 import 'package:hearai/features/sign_up/data/models/sign_up_google_dto.dart';
 import 'package:hearai/features/sign_up/data/models/sign_up_wechat_dto.dart';
-import 'package:hearai/features/sign_up/data/repositories/auth_repository.dart';
 import 'package:hearai/features/sign_up/data/services/google_auth_service.dart';
+import 'package:hearai/features/sign_up/presentation/providers/auth_repository_provider.dart';
 import 'package:hearai/features/sign_up/presentation/widgets/google_login_btn.dart';
 import 'package:hearai/features/sign_up/presentation/widgets/wechat_login_btn.dart';
 import 'package:material_ui/material_ui.dart';
 
 // 注册 - 登录
-class SignUpPage extends StatefulWidget {
+class SignUpPage extends ConsumerStatefulWidget {
   const SignUpPage({super.key});
 
   @override
-  State<SignUpPage> createState() => _SignUpPageState();
+  ConsumerState<SignUpPage> createState() => _SignUpPageState();
 }
 
-class _SignUpPageState extends State<SignUpPage> {
-  final authRepository = sl<AuthRepository>();
-  final authController = sl<AuthController>();
+class _SignUpPageState extends ConsumerState<SignUpPage> {
+  late final _authRepository = ref.read(authRepositoryProvider);
+  late final _authController = ref.read(authControllerProvider);
 
   bool _isGoogleLoading = false;
   final googleAuth = GoogleAuthService();
@@ -40,13 +41,13 @@ class _SignUpPageState extends State<SignUpPage> {
     if (code == null) return;
 
     try {
-      final result = await authRepository.signUpWechat(
+      final result = await _authRepository.signUpWechat(
         SignUpWechatDto(code: code),
       );
 
       if (!mounted) return;
 
-      authController.setAuth(
+      _authController.setAuth(
         accessToken: result.accessToken,
         newUser: result.newUser,
       );
@@ -68,10 +69,10 @@ class _SignUpPageState extends State<SignUpPage> {
     try {
       final idToken = await googleAuth.signIn();
       if (idToken == null) return;
-      final result = await authRepository.signUpGoogle(
+      final result = await _authRepository.signUpGoogle(
         SignUpGoogleDto(idToken: idToken),
       );
-      authController.setAuth(
+      _authController.setAuth(
         accessToken: result.accessToken,
         newUser: result.newUser,
       );

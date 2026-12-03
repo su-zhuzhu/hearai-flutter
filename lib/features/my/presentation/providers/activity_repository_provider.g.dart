@@ -55,4 +55,4 @@ final class ActivityRepositoryProvider
 }
 
 String _$activityRepositoryHash() =>
-    r'9527b1a92f802640ed882bb284e49039494f1a85';
+    r'03da140ff91e1fd87d3150f8e9893ae8ece99334';

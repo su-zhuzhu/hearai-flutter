@@ -53,4 +53,4 @@ final class TrophyRepositoryProvider
   }
 }
 
-String _$trophyRepositoryHash() => r'6b7d9486038f2ed3bea185990eab5a61197c3e57';
+String _$trophyRepositoryHash() => r'0934b7dbfb5a415853ccc5d496969ffbe41bb769';

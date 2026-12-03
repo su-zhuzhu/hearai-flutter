@@ -48,4 +48,4 @@ final class UserRepositoryProvider
   }
 }
 
-String _$userRepositoryHash() => r'ccd101335cb84ed66d43151e1fa36632f27349dd';
+String _$userRepositoryHash() => r'5a5ea5cb9489ad3897e006b824bab82c3e823d40';

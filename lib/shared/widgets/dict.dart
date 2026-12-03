@@ -1,7 +1,8 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hearai/core/core.dart';
 import 'package:hearai/features/home/data/models/dict_dto.dart';
-import 'package:hearai/features/home/data/repositories/dict_repository.dart';
+import 'package:hearai/features/home/presentation/providers/dict_repository_provider.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'dialog.dart';
@@ -27,16 +28,16 @@ void showDictModal(BuildContext context, String word) {
   );
 }
 
-class _DictModal extends StatefulWidget {
+class _DictModal extends ConsumerStatefulWidget {
   final String word;
   const _DictModal({required this.word});
 
   @override
-  State<_DictModal> createState() => _DictModalState();
+  ConsumerState<_DictModal> createState() => _DictModalState();
 }
 
-class _DictModalState extends State<_DictModal> {
-  final dictRepository = sl<DictRepository>();
+class _DictModalState extends ConsumerState<_DictModal> {
+  late final _dictRepository = ref.read(dictRepositoryProvider);
   bool? existInWordBooks;
   DictDto? dict;
 
@@ -44,7 +45,7 @@ class _DictModalState extends State<_DictModal> {
   void initState() {
     super.initState();
 
-    dictRepository.getDict(widget.word).then((value) {
+    _dictRepository.getDict(widget.word).then((value) {
       if (!mounted) return;
       setState(() {
         dict = value;
@@ -156,7 +157,7 @@ class _DictModalState extends State<_DictModal> {
 // 本地词典视图（保持不变）
 // ---------------------------
 
-class _LocalDictView extends StatefulWidget {
+class _LocalDictView extends ConsumerStatefulWidget {
   final String dict;
   final String dictName;
   final DictDto dictModel;
@@ -169,18 +170,18 @@ class _LocalDictView extends StatefulWidget {
   });
 
   @override
-  State<_LocalDictView> createState() => _LocalDictViewState();
+  ConsumerState<_LocalDictView> createState() => _LocalDictViewState();
 }
 
-class _LocalDictViewState extends State<_LocalDictView> {
-  final dictRepository = sl<DictRepository>();
+class _LocalDictViewState extends ConsumerState<_LocalDictView> {
+  late final _dictRepository = ref.read(dictRepositoryProvider);
   bool _isReported = false;
 
   void _badDict(String dictType) {
     if (_isReported) return;
 
     HapticsManager.light();
-    dictRepository
+    _dictRepository
         .badFeedback(widget.dictModel.word)
         .then((value) {
           if (!mounted) return;

@@ -1,19 +1,16 @@
 import 'package:go_router/go_router.dart';
-import 'package:hearai/core/core.dart';
+import 'package:hearai/core/auth/auth_controller_provider.dart';
+import 'package:hearai/core/router/route_paths.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-/// Called by GoRouter on every navigation. Returns a redirect path, or null
-/// if the current route is allowed.
-///
-/// Rules (in order):
-/// 1. Still loading — let the current route through.
-/// 2. Not authenticated — only [RoutePaths.signUp] is allowed.
-/// 3. Authenticated but new user — only [RoutePaths.initSettings] is allowed.
-/// 4. Fully authenticated — bounce away from public pages to home.
-Future<String?> routeGuard(BuildContext context, GoRouterState state) async {
-  final auth = sl<AuthController>();
+Future<String?> routeGuard(
+  Ref ref,
+  BuildContext context,
+  GoRouterState state,
+) async {
+  final auth = ref.read(authControllerProvider);
 
-  // Wait until the auth state is known (e.g. after checking persisted token).
   if (auth.isLoading) return null;
 
   final location = state.uri.toString();

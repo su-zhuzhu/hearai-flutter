@@ -1,20 +1,27 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:fluwx/fluwx.dart';
+import 'package:hearai/core/di/bootstrap.dart';
 import 'package:hearai/features/sign_up/data/services/google_auth_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
-import 'core/di/injection_container.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await dotenv.load();
-  await initDependencies();
   await initFluwx();
   await initGoogleAuth();
 
-  runApp(const HearAiApp());
+  final container = await createContainer();
+
+  runApp(
+    UncontrolledProviderScope(
+      container: container,
+      child: const HearAiApp(),
+    ),
+  );
 }
 
 Future<void> initFluwx() async {

@@ -55,4 +55,4 @@ final class SentenceRepositoryProvider
 }
 
 String _$sentenceRepositoryHash() =>
-    r'e0ae9829e5367743862c4f1bef867037b81f2e3f';
+    r'9f8198f097a5cc96d108ea18f0a6986329473e46';

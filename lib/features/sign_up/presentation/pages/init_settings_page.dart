@@ -1,22 +1,20 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hearai/core/core.dart';
 import 'package:hearai/features/user/data/models/update_user_dto.dart';
-import 'package:hearai/features/user/data/repositories/user_repository.dart';
+import 'package:hearai/features/user/presentation/controllers/user_controller.dart';
 import 'package:hearai/shared/shared.dart';
 import 'package:material_ui/material_ui.dart';
 
 // 注册 - 初始设置
-class InitSettingsPage extends StatefulWidget {
+class InitSettingsPage extends ConsumerStatefulWidget {
   const InitSettingsPage({super.key});
 
   @override
-  State<InitSettingsPage> createState() => _InitSettingsPageState();
+  ConsumerState<InitSettingsPage> createState() => _InitSettingsPageState();
 }
 
-class _InitSettingsPageState extends State<InitSettingsPage> {
-  final authController = sl<AuthController>();
-  final userRepository = sl<UserRepository>();
-
+class _InitSettingsPageState extends ConsumerState<InitSettingsPage> {
   // 用户选择的词汇量等级
   int _selectedLevel = 1;
 
@@ -65,11 +63,13 @@ class _InitSettingsPageState extends State<InitSettingsPage> {
                 FilledButton.icon(
                   onPressed: () async {
                     HapticsManager.light();
-                    await userRepository.updateProfile(
-                      UpdateUserDto(sentenceLevel: _selectedLevel),
-                    );
-                    authController.completeOnboarding();
+                    await ref
+                        .read(userControllerProvider.notifier)
+                        .updateProfile(
+                          UpdateUserDto(sentenceLevel: _selectedLevel),
+                        );
                     if (!context.mounted) return;
+                    ref.read(authControllerProvider).completeOnboarding();
                     context.go(RoutePaths.home);
                   },
                   style: FilledButton.styleFrom(
