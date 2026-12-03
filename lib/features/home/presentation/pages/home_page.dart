@@ -8,6 +8,7 @@ import 'package:hearai/features/home/data/models/sentence_dto.dart';
 import 'package:hearai/features/home/data/services/controllers/sentence_controller.dart';
 import 'package:hearai/features/home/presentation/widgets/empty_card.dart';
 import 'package:hearai/features/home/presentation/widgets/sentence_card.dart';
+import 'package:hearai/features/user/presentation/controllers/user_controller.dart';
 import 'package:material_ui/material_ui.dart';
 
 // 主页
@@ -27,6 +28,11 @@ class _HomePageState extends ConsumerState<HomePage> {
   Timer? _hintTimer;
   // 当前选中的页；只有这一页的卡片才允许自动播放发音
   int _currentIndex = 0;
+  // 上一次已知的词汇量等级，用来判断用户是不是真的改了难度
+  int? _sentenceLevel;
+  // 改了难度但还没回到首页：首页被盖住时不能重建，
+  // 否则新队列第 0 页的卡片会立刻自动播放发音
+  bool _pendingReload = false;
   // 剩余不足这么多页时才开始追加请求，给网络留出缓冲
   static const int _prefetchAhead = 5;
 
@@ -35,6 +41,22 @@ class _HomePageState extends ConsumerState<HomePage> {
     super.initState();
     // 首屏数据已由 build() 里的 getSentences 提供；
     // 注意 onPageChanged 不会为第 0 页触发，所以这里只起锁定计时器
+    _resetLock();
+
+    // 难度监听要建在共享的 userControllerProvider 上，先读一次当前等级作种子，
+    // 这样 build() 里的 listen 只会对「之后真的改了」才反应
+    _sentenceLevel = ref.read(
+      userControllerProvider.select((value) => value.value?.sentenceLevel),
+    );
+  }
+
+  /// 按最新难度重建队列：invalidate 重跑 build() 取队列，
+  /// loading 期间旧 PageView 整体拆除，新数据到达后从第 0 页全新重建
+  void _reloadQueue() {
+    setState(() {
+      _currentIndex = 0;
+    });
+    ref.invalidate(sentenceControllerProvider);
     _resetLock();
   }
 
@@ -84,6 +106,24 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   Widget build(BuildContext context) {
     final sentenceAsync = ref.watch(sentenceControllerProvider);
+
+    // 难度存在服务端，队列只能靠 invalidate 重取
+    ref.listen(
+      userControllerProvider.select((value) => value.value?.sentenceLevel),
+      (previous, next) {
+        // 加载中 / 请求失败时等级为 null，不参与判断
+        if (next == null) return;
+        // 首次拿到等级只记录，否则冷启动会白重取一次队列
+        if (_sentenceLevel == null || next == _sentenceLevel) {
+          _sentenceLevel = next;
+          return;
+        }
+        // 此刻首页还被「我的」/「设置」盖着，只记标记，
+        // 真正重建等 pop 回首页再做，否则会提前播放新音频
+        _sentenceLevel = next;
+        _pendingReload = true;
+      },
+    );
 
     return Scaffold(
       appBar: null,
@@ -145,15 +185,10 @@ class _HomePageState extends ConsumerState<HomePage> {
                         onPressed: () async {
                           HapticsManager.light();
                           await context.push(RoutePaths.my);
-                          if (!mounted) return;
-                          // 从设置返回 = 重新加载：invalidate 重跑 build()
-                          // 按最新难度取队列；loading 期间旧 PageView 整体拆除，
-                          // 新数据到达后从第 0 页全新重建
-                          setState(() {
-                            _currentIndex = 0;
-                          });
-                          ref.invalidate(sentenceControllerProvider);
-                          _resetLock();
+                          // 回来后再按新难度重建；期间没改难度就什么都不做
+                          if (!mounted || !_pendingReload) return;
+                          _pendingReload = false;
+                          _reloadQueue();
                         },
                         icon: const Icon(Icons.settings),
                       ),

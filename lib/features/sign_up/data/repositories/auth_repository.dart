@@ -6,6 +6,8 @@ import 'package:hearai/features/sign_up/data/models/sign_up_wechat_dto.dart';
 abstract interface class AuthRepository {
   Future<SignInfo> signUpWechat(SignUpWechatDto dto);
   Future<SignInfo> signUpGoogle(SignUpGoogleDto dto);
+  // 上报设备信息与登录次数计数
+  Future<void> signIn(String deviceInfo);
 }
 
 class AuthRepositoryImpl implements AuthRepository {
@@ -29,5 +31,10 @@ class AuthRepositoryImpl implements AuthRepository {
       data: dto.toJson(),
     );
     return SignInfo.fromJson(response.data);
+  }
+
+  @override
+  Future<void> signIn(String deviceInfo) async {
+    await _dio.post("/auth/sign-in", data: {"deviceInfo": deviceInfo});
   }
 }
