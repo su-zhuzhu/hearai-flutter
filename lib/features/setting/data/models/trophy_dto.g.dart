@@ -17,6 +17,8 @@ TrophyDto _$TrophyDtoFromJson(Map<String, dynamic> json) => TrophyDto(
   finishedAt: json['finishedAt'] == null
       ? null
       : DateTime.parse(json['finishedAt'] as String),
+  sort: (json['sort'] as num).toInt(),
+  completionRate: (json['completionRate'] as num).toInt(),
 );
 
 Map<String, dynamic> _$TrophyDtoToJson(TrophyDto instance) => <String, dynamic>{
@@ -28,6 +30,8 @@ Map<String, dynamic> _$TrophyDtoToJson(TrophyDto instance) => <String, dynamic>{
   'isHidden': instance.isHidden,
   'isFinished': instance.isFinished,
   'finishedAt': instance.finishedAt?.toIso8601String(),
+  'sort': instance.sort,
+  'completionRate': instance.completionRate,
 };
 
 const _$TrophyTypeEnumMap = {

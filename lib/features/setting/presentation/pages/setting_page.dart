@@ -51,10 +51,20 @@ class _SettingPageState extends ConsumerState<SettingPage> {
                   debugPrintStack(stackTrace: stackTrace);
                   return const SizedBox.shrink();
                 },
-                data: (trophy) => TrophyCount(
-                  goldCount: trophy.GOLD,
-                  silverCount: trophy.SILVER,
-                  bronzeCount: trophy.BRONZE,
+                data: (trophy) => InkWell(
+                  onTap: () async {
+                    HapticsManager.light();
+                    await context.push(RoutePaths.trophy);
+                  },
+                  child: Column(
+                    children: [
+                      TrophyCount(
+                        goldCount: trophy.GOLD,
+                        silverCount: trophy.SILVER,
+                        bronzeCount: trophy.BRONZE,
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
