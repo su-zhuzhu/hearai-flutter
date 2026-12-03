@@ -36,7 +36,6 @@ class _SettingPageState extends ConsumerState<SettingPage> {
           return ListView(
             children: [
               _buildHeader(context, user),
-              const SizedBox(height: 16),
 
               // 学习设置
               SectionTitle(
@@ -77,10 +76,6 @@ class _SettingPageState extends ConsumerState<SettingPage> {
                   ),
                 ],
               ),
-
-              const SizedBox(height: 42),
-              _buildCopyright(context),
-              const SizedBox(height: 52),
             ],
           );
         },
@@ -93,65 +88,19 @@ class _SettingPageState extends ConsumerState<SettingPage> {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: const EdgeInsets.only(bottom: 22),
-      child: Column(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // 左列
-              Column(
-                children: [
-                  // 返回
-                  IconButton(
-                    iconSize: 24,
-                    icon: Icon(Icons.arrow_back),
-                    onPressed: () async {
-                      HapticsManager.light();
-                      context.pop();
-                    },
-                  ),
-                ],
-              ),
-              // 右列
-              Row(
-                children: [
-                  // 分享
-                  IconButton(
-                    iconSize: 24,
-                    icon: Icon(Icons.settings),
-                    onPressed: () async {
-                      HapticsManager.light();
-                    },
-                  ),
-                  // 分享
-                  IconButton(
-                    iconSize: 24,
-                    icon: Icon(Icons.share),
-                    onPressed: () async {
-                      HapticsManager.light();
-                    },
-                  ),
-                ],
-              ),
-            ],
+          // 返回
+          IconButton(
+            iconSize: 24,
+            icon: Icon(Icons.arrow_back),
+            onPressed: () async {
+              HapticsManager.light();
+              context.pop();
+            },
           ),
-          Icon(Icons.account_circle, size: 72),
-          const SizedBox(height: 12),
-          Text(user.nickname, style: context.textTheme.titleLarge),
-        ],
-      ),
-    );
-  }
-
-  // 版权
-  Widget _buildCopyright(BuildContext context) {
-    return Center(
-      child: Column(
-        children: [
-          Text("© 2026 zhuzhu"),
-          const SizedBox(height: 4),
-          Text("version 2.0"),
+          Text('设置', style: Theme.of(context).textTheme.headlineSmall),
         ],
       ),
     );

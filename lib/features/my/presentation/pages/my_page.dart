@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hearai/core/core.dart';
+import 'package:hearai/features/my/presentation/widgets/section_card.dart';
 import 'package:hearai/features/user/data/models/user_dto.dart';
 import 'package:hearai/features/my/presentation/controllers/activity_controller.dart';
 import 'package:hearai/features/my/presentation/controllers/trophy_controller.dart';
@@ -38,7 +39,6 @@ class _MyPageState extends ConsumerState<MyPage> {
           return ListView(
             children: [
               _buildHeader(context, user),
-              const SizedBox(height: 16),
 
               // 奖杯排行
               trophyAsync.when(
@@ -50,22 +50,24 @@ class _MyPageState extends ConsumerState<MyPage> {
                   debugPrintStack(stackTrace: stackTrace);
                   return const SizedBox.shrink();
                 },
-                data: (trophy) => InkWell(
-                  onTap: () async {
-                    HapticsManager.light();
-                    await context.push(RoutePaths.trophy);
-                  },
-                  child: Column(
-                    children: [
-                      TrophyCount(
+                data: (trophy) => SectionCard(
+                  title: '奖杯',
+                  children: [
+                    InkWell(
+                      onTap: () async {
+                        HapticsManager.light();
+                        await context.push(RoutePaths.trophy);
+                      },
+                      child: TrophyCount(
                         goldCount: trophy.GOLD,
                         silverCount: trophy.SILVER,
                         bronzeCount: trophy.BRONZE,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
+
               const SizedBox(height: 16),
 
               // 限时活动轮播
@@ -82,17 +84,14 @@ class _MyPageState extends ConsumerState<MyPage> {
                     },
                     data: (activities) => activities.isEmpty
                         ? const SizedBox.shrink()
-                        : Padding(
-                            padding: const EdgeInsets.only(bottom: 16),
-                            child: ActivityCarousel(
-                              activities: activities,
-                              onTap: () async {
-                                HapticsManager.light();
-                                await context.push(RoutePaths.activity);
-                                // 返回后刷新：活动进度可能变化
-                                ref.invalidate(activityControllerProvider);
-                              },
-                            ),
+                        : ActivityCarousel(
+                            activities: activities,
+                            onTap: () async {
+                              HapticsManager.light();
+                              await context.push(RoutePaths.activity);
+                              // 返回后刷新：活动进度可能变化
+                              ref.invalidate(activityControllerProvider);
+                            },
                           ),
                   ),
 
@@ -140,6 +139,7 @@ class _MyPageState extends ConsumerState<MyPage> {
                     icon: Icon(Icons.settings),
                     onPressed: () async {
                       HapticsManager.light();
+                      await context.push(RoutePaths.setting);
                     },
                   ),
                   // 分享
