@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hearai/core/core.dart';
-import 'package:hearai/features/setting/data/models/trophy_dto.dart';
-import 'package:hearai/features/setting/presentation/controllers/trophy_controller.dart';
-import 'package:hearai/features/setting/presentation/widgets/trophy_item.dart';
+import 'package:hearai/features/my/data/models/trophy_dto.dart';
+import 'package:hearai/features/my/presentation/controllers/trophy_controller.dart';
+import 'package:hearai/features/my/presentation/widgets/trophy_item.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// 奖杯页：展示我的全部奖杯。

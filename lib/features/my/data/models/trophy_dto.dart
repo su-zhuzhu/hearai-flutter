@@ -1,4 +1,4 @@
-import 'package:hearai/features/setting/data/models/trophy_type_enum.dart';
+import 'package:hearai/features/my/data/models/trophy_type_enum.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'trophy_dto.g.dart';

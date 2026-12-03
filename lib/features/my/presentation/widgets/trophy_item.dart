@@ -1,6 +1,6 @@
 import 'package:hearai/core/core.dart';
-import 'package:hearai/features/setting/data/models/trophy_dto.dart';
-import 'package:hearai/features/setting/data/models/trophy_type_enum.dart';
+import 'package:hearai/features/my/data/models/trophy_dto.dart';
+import 'package:hearai/features/my/data/models/trophy_type_enum.dart';
 import 'package:material_ui/material_ui.dart' hide DateUtils;
 
 /// 单个奖杯展示条目。

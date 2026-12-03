@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:hearai/features/setting/data/models/update_user_dto.dart';
-import 'package:hearai/features/setting/data/models/user_dto.dart';
+import 'package:hearai/features/user/data/models/update_user_dto.dart';
+import 'package:hearai/features/user/data/models/user_dto.dart';
 
 abstract interface class UserRepository {
   Future<UserDto> getProfile();

@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:hearai/core/core.dart';
-import 'package:hearai/features/setting/data/models/update_user_dto.dart';
-import 'package:hearai/features/setting/data/repositories/user_repository.dart';
+import 'package:hearai/features/user/data/models/update_user_dto.dart';
+import 'package:hearai/features/user/data/repositories/user_repository.dart';
 import 'package:hearai/shared/shared.dart';
 import 'package:material_ui/material_ui.dart';
 

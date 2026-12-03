@@ -144,7 +144,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                       IconButton(
                         onPressed: () async {
                           HapticsManager.light();
-                          await context.push(RoutePaths.setting);
+                          await context.push(RoutePaths.my);
                           if (!mounted) return;
                           // 从设置返回 = 重新加载：invalidate 重跑 build()
                           // 按最新难度取队列；loading 期间旧 PageView 整体拆除，

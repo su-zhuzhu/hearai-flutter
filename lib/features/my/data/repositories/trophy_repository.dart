@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:hearai/features/setting/data/models/trophy_count.dart';
-import 'package:hearai/features/setting/data/models/trophy_dto.dart';
+import 'package:hearai/features/my/data/models/trophy_count.dart';
+import 'package:hearai/features/my/data/models/trophy_dto.dart';
 
 abstract interface class TrophyRepository {
   Future<TrophyCount> getMyTrophyCount();

@@ -6,4 +6,6 @@ abstract final class RoutePaths {
   static const String initSettings = '/init-settings';
   static const String setting = '/setting';
   static const String trophy = '/trophy';
+  static const String activity = '/activity';
+  static const String my = '/my';
 }

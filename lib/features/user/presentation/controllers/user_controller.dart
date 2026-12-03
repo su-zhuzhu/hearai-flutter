@@ -1,7 +1,7 @@
-import 'package:hearai/features/setting/data/models/update_user_dto.dart';
-import 'package:hearai/features/setting/data/models/user_dto.dart';
-import 'package:hearai/features/setting/data/repositories/user_repository.dart';
-import 'package:hearai/features/setting/presentation/providers/user_repository_provider.dart';
+import 'package:hearai/features/user/data/models/update_user_dto.dart';
+import 'package:hearai/features/user/data/models/user_dto.dart';
+import 'package:hearai/features/user/data/repositories/user_repository.dart';
+import 'package:hearai/features/user/presentation/providers/user_repository_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'user_controller.g.dart';

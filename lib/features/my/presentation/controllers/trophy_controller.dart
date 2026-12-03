@@ -1,7 +1,7 @@
-import 'package:hearai/features/setting/data/models/trophy_count.dart';
-import 'package:hearai/features/setting/data/models/trophy_dto.dart';
-import 'package:hearai/features/setting/data/repositories/trophy_repository.dart';
-import 'package:hearai/features/setting/presentation/providers/trophy_repository_provider.dart';
+import 'package:hearai/features/my/data/models/trophy_count.dart';
+import 'package:hearai/features/my/data/models/trophy_dto.dart';
+import 'package:hearai/features/my/data/repositories/trophy_repository.dart';
+import 'package:hearai/features/my/presentation/providers/trophy_repository_provider.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'trophy_controller.g.dart';

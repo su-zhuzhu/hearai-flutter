@@ -2,10 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hearai/core/auth/auth_controller.dart';
 import 'package:hearai/core/network/api_client.dart';
+import 'package:hearai/features/my/data/repositories/activity_repository.dart';
 import 'package:hearai/features/home/data/repositories/dict_repository.dart';
 import 'package:hearai/features/home/data/repositories/sentence_repository.dart';
-import 'package:hearai/features/setting/data/repositories/trophy_repository.dart';
-import 'package:hearai/features/setting/data/repositories/user_repository.dart';
+import 'package:hearai/features/my/data/repositories/trophy_repository.dart';
+import 'package:hearai/features/user/data/repositories/user_repository.dart';
 import 'package:hearai/features/sign_up/data/repositories/auth_repository.dart';
 
 final GetIt sl = GetIt.instance;
@@ -26,12 +27,10 @@ Future<void> initDependencies() async {
   );
   sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl()));
   sl.registerLazySingleton<DictRepository>(() => DictRepositoryImpl(sl()));
+  sl.registerLazySingleton<ActivityRepository>(
+    () => ActivityRepositoryImpl(sl()),
+  );
 
   // --- init -----------------------------------------------------------------
   await sl<AuthController>().init();
-
-  // --- features -------------------------------------------------------------
-  // sl.registerLazySingleton<SettingController>(
-  //   () => SettingController(userRepository: sl()),
-  // );
 }
