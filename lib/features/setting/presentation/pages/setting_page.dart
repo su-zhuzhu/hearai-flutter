@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hearai/core/core.dart';
 import 'package:hearai/features/setting/data/models/update_user_dto.dart';
 import 'package:hearai/features/setting/data/models/user_dto.dart';
+import 'package:hearai/features/setting/presentation/controllers/trophy_controller.dart';
 import 'package:hearai/features/setting/presentation/controllers/user_controller.dart';
 import 'package:hearai/features/setting/presentation/widgets/trophy_count.dart';
 import 'package:hearai/shared/shared.dart';
@@ -25,6 +26,7 @@ class _SettingPageState extends ConsumerState<SettingPage> {
   @override
   Widget build(BuildContext context) {
     final userAsync = ref.watch(userControllerProvider);
+    final trophyAsync = ref.watch(trophyControllerProvider);
 
     return Scaffold(
       body: userAsync.when(
@@ -40,7 +42,21 @@ class _SettingPageState extends ConsumerState<SettingPage> {
               const SizedBox(height: 16),
 
               // 奖杯排行
-              TrophyCount(),
+              trophyAsync.when(
+                loading: () => const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 24),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+                error: (e, stackTrace) {
+                  debugPrintStack(stackTrace: stackTrace);
+                  return const SizedBox.shrink();
+                },
+                data: (trophy) => TrophyCount(
+                  goldCount: trophy.GOLD,
+                  silverCount: trophy.SILVER,
+                  bronzeCount: trophy.BRONZE,
+                ),
+              ),
               const SizedBox(height: 16),
 
               // 学习设置
