@@ -12,7 +12,7 @@ void showDictModal(BuildContext context, String word) {
   showGeneralDialog(
     context: context,
     barrierDismissible: true,
-    barrierColor: Colors.black54,
+    barrierColor: AppColors.scrim,
     barrierLabel: 'Dictionary',
     pageBuilder: (context, animation, secondaryAnimation) {
       return _DictModal(word: word);
@@ -78,7 +78,7 @@ class _DictModalState extends ConsumerState<_DictModal> {
               height: modalHeight,
               child: Container(
                 decoration: const BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.sheet,
                   borderRadius: BorderRadius.vertical(
                     bottom: Radius.circular(16),
                   ),
@@ -136,11 +136,11 @@ class _DictModalState extends ConsumerState<_DictModal> {
               icon: const Icon(
                 Icons.play_circle,
                 size: 24,
-                color: Colors.black87,
+                color: AppColors.onSheet,
               ),
               label: Text('playSlow', style: TextStyle(fontSize: 16)),
               style: TextButton.styleFrom(
-                foregroundColor: Colors.black87,
+                foregroundColor: AppColors.onSheet,
                 alignment: Alignment.center,
                 overlayColor: Colors.transparent,
               ),

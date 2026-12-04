@@ -100,7 +100,12 @@ class _SettingPageState extends ConsumerState<SettingPage> {
               context.pop();
             },
           ),
-          Text('设置', style: Theme.of(context).textTheme.headlineSmall),
+          Text(
+            '设置',
+            style: context.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ],
       ),
     );

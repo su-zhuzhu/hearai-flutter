@@ -11,34 +11,42 @@ abstract final class AppTheme {
     );
   }
 
-  static ThemeData get lightTheme => ThemeData(
-    useMaterial3: true,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: Color(AppColors.primarySeed),
-      brightness: Brightness.light,
-    ),
-    scaffoldBackgroundColor: ColorScheme.fromSeed(
-      seedColor: Color(AppColors.primarySeed),
-      brightness: Brightness.light,
-    ).surface,
-    textTheme: _baseTextTheme(Brightness.light),
-    pageTransitionsTheme: const PageTransitionsTheme(
-      builders: {
-        TargetPlatform.android: NoAnimationPageTransitionsBuilder(),
-        TargetPlatform.iOS: NoAnimationPageTransitionsBuilder(),
-        TargetPlatform.windows: NoAnimationPageTransitionsBuilder(),
-      },
-    ),
-  );
+  static ThemeData get lightTheme {
+    final scheme = _scheme(Brightness.light);
 
-  static ThemeData get darkTheme => ThemeData(
-    useMaterial3: true,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: Color(AppColors.primarySeed),
-      brightness: Brightness.dark,
-    ),
-    textTheme: _baseTextTheme(Brightness.dark),
-  );
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      // 和 colorScheme.surface 同值，避免两处各算一次 fromSeed
+      scaffoldBackgroundColor: scheme.surface,
+      textTheme: _baseTextTheme(Brightness.light),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: NoAnimationPageTransitionsBuilder(),
+          TargetPlatform.iOS: NoAnimationPageTransitionsBuilder(),
+          TargetPlatform.windows: NoAnimationPageTransitionsBuilder(),
+        },
+      ),
+    );
+  }
+
+  static ThemeData get darkTheme {
+    final scheme = _scheme(Brightness.dark);
+
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      textTheme: _baseTextTheme(Brightness.dark),
+    );
+  }
+
+  /// 两个主题共用同一个种子色，只切换亮度。
+  static ColorScheme _scheme(Brightness brightness) {
+    return ColorScheme.fromSeed(
+      seedColor: AppColors.seed,
+      brightness: brightness,
+    );
+  }
 }
 
 class NoAnimationPageTransitionsBuilder extends PageTransitionsBuilder {

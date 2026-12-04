@@ -73,7 +73,7 @@ class _InitSettingsPageState extends ConsumerState<InitSettingsPage> {
                     context.go(RoutePaths.home);
                   },
                   style: FilledButton.styleFrom(
-                    backgroundColor: Colors.orange,
+                    backgroundColor: AppColors.ctaOrange,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(

@@ -5,7 +5,10 @@ import 'api_interceptors.dart';
 import 'api_response_interceptor.dart';
 import 'auth_interceptor.dart';
 
-Dio createApiClient({required String? Function() getToken}) {
+Dio createApiClient({
+  required String? Function() getToken,
+  void Function()? onUnauthorized,
+}) {
   final dio = Dio(
     BaseOptions(
       baseUrl: api_const.ApiConstants.baseUrl,
@@ -18,7 +21,7 @@ Dio createApiClient({required String? Function() getToken}) {
   );
 
   dio.interceptors.addAll([
-    AuthInterceptor(getToken: getToken),
+    AuthInterceptor(getToken: getToken, onUnauthorized: onUnauthorized),
     ApiResponseInterceptor(), // 统一解包 { code, message, data }
     LoggingInterceptor(),
   ]);

@@ -77,17 +77,26 @@ class _TrophyContentView extends StatelessWidget {
 
   // 顶部：返回
   Widget _buildHeader(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Row(
         children: [
+          // 返回
           IconButton(
             iconSize: 24,
-            icon: const Icon(Icons.arrow_back),
-            onPressed: () {
+            icon: Icon(Icons.arrow_back),
+            onPressed: () async {
               HapticsManager.light();
               context.pop();
             },
+          ),
+          Text(
+            '奖杯',
+            style: context.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
       ),

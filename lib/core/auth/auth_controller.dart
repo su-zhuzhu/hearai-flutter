@@ -54,7 +54,12 @@ class AuthController extends ChangeNotifier {
   }
 
   /// Clear all auth state (sign-out).
+  ///
+  /// Idempotent: several requests can fail with 401 at the same time, but
+  /// only the first call has to notify listeners and touch secure storage.
   Future<void> clearAuth() async {
+    if (_accessToken == null) return;
+
     _accessToken = null;
     _newUser = false;
     notifyListeners();

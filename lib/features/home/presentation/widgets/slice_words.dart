@@ -58,11 +58,11 @@ class SliceWords extends StatelessWidget {
                 Text(
                   word,
                   style: AppTextStyles.wordDisplay(context: context).copyWith(
-                    color: isHidden ? Colors.black.withAlpha(1) : Colors.black,
+                    color: isHidden ? AppColors.wordHidden : AppColors.word,
                   ),
                 ),
                 const SizedBox(height: 2),
-                Container(height: 2, color: Colors.black.withAlpha(96)),
+                Container(height: 2, color: AppColors.wordUnderline),
               ],
             ),
           ),

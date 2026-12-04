@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:hearai/core/core.dart';
 import 'package:hearai/features/my/data/models/activity_dto.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -51,7 +53,7 @@ class ActivityCard extends StatelessWidget {
             // 封面已做模糊 + 降透明度，这里再统一压暗一层（代替原来的渐变），
             // 保证白字清晰
             _buildCover(),
-            ColoredBox(color: Colors.black.withValues(alpha: 0.32)),
+            const ColoredBox(color: AppColors.imageOverlay),
             _buildDateTag(context),
             _buildLimitedRibbon(context),
             _buildBody(context),
@@ -69,21 +71,22 @@ class ActivityCard extends StatelessWidget {
         opacity: 0.9,
         child: Transform.scale(
           scale: 1.08,
-          child: Image.network(
-            activity.cover,
+          // CachedNetworkImage 以 URL 为 cacheKey：首次成功下载后写入本地
+          // 磁盘缓存，之后同一个 cover 直接走本地文件，跨重启也有效。
+          child: CachedNetworkImage(
+            imageUrl: activity.cover,
             fit: BoxFit.cover,
-            cacheWidth: 900,
-            gaplessPlayback: true,
-            loadingBuilder: (context, child, progress) => progress == null
-                ? child
-                : const Center(
-                    child: SizedBox(
-                      width: 22,
-                      height: 22,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    ),
-                  ),
-            errorBuilder: (_, _, _) =>
+            memCacheWidth: 900,
+            fadeInDuration: Duration.zero,
+            fadeOutDuration: Duration.zero,
+            placeholder: (context, url) => const Center(
+              child: SizedBox(
+                width: 22,
+                height: 22,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+            ),
+            errorWidget: (context, url, error) =>
                 const Center(child: Icon(Icons.image_outlined, size: 36)),
           ),
         ),
@@ -93,7 +96,7 @@ class ActivityCard extends StatelessWidget {
 
   /// 中间居中的主内容：活动名 + 描述 + 收集数
   Widget _buildBody(BuildContext context) {
-    final white = Colors.white;
+    final white = AppColors.onImage;
 
     return Positioned.fill(
       child: Padding(
@@ -143,7 +146,7 @@ class ActivityCard extends StatelessWidget {
 
   /// 左上角：限时日期
   Widget _buildDateTag(BuildContext context) {
-    final color = Colors.white.withValues(alpha: 0.92);
+    final color = AppColors.onImage.withValues(alpha: 0.92);
 
     return Positioned(
       top: 12,
@@ -183,7 +186,7 @@ class ActivityCard extends StatelessWidget {
         child: Container(
           width: 130,
           padding: const EdgeInsets.symmetric(vertical: 4),
-          color: const Color(0xFFFF5252),
+          color: AppColors.activityBadge,
           alignment: Alignment.center,
           child: const Text(
             'LIMITED',
@@ -191,7 +194,7 @@ class ActivityCard extends StatelessWidget {
               fontSize: 11,
               fontWeight: FontWeight.w700,
               letterSpacing: 1,
-              color: Colors.white,
+              color: AppColors.onImage,
             ),
           ),
         ),

@@ -214,17 +214,17 @@ class _TrophyVisual {
     TrophyType.GOLD => const _TrophyVisual._(
       '金牌',
       'trophy_gold.png',
-      Color(0xFFFFB300),
+      AppColors.trophyGold,
     ),
     TrophyType.SILVER => const _TrophyVisual._(
       '银牌',
       'trophy_silver.png',
-      Color(0xFF90A4AE),
+      AppColors.trophySilver,
     ),
     TrophyType.BRONZE => const _TrophyVisual._(
       '铜牌',
       'trophy_bronze.png',
-      Color(0xFFBF7B4B),
+      AppColors.trophyBronze,
     ),
   };
 }
